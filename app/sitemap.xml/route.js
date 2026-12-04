@@ -1,5 +1,6 @@
 import { CURRENCIES } from "@/lib/currencies";
 
+export const dynamic = "force-static";
 export async function GET() {
   const base = "https://cashsum.app";
   // Sem "lastmod": antes ele mudava a cada visita do Google (data de agora),
