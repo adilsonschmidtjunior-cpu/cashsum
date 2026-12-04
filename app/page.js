@@ -1,7 +1,7 @@
-import { headers } from "next/headers";
 import Link from "next/link";
 import { CURRENCIES } from "@/lib/currencies";
 import AdSlot from "@/components/AdSlot";
+import CurrencyGrid from "@/components/CurrencyGrid";
 
 const COUNTRY_TO_CURRENCY = {
   US: "usd",
@@ -73,10 +73,8 @@ export const metadata = {
   },
 };
 
-export default async function Home() {
-  const headersList = await headers();
-  const country = headersList.get("x-vercel-ip-country");
-  const target = country ? COUNTRY_TO_CURRENCY[country] : null;
+export default function Home() {
+  // A moeda do país do visitante é destacada no navegador (CurrencyGrid), pelo idioma do aparelho.
 
   // Sem redirecionamento: a homepage é igual para todos (inclusive o Google).
   // A moeda do país do visitante só aparece primeiro e destacada.
@@ -84,7 +82,7 @@ export default async function Home() {
   const visibleCurrencies = Object.entries(CURRENCIES)
     .filter(([, m]) => !m.hidden)
     .sort((a, b) => DISPLAY_ORDER.indexOf(a[0]) - DISPLAY_ORDER.indexOf(b[0]))
-    .sort((a, b) => (b[0] === target ? 1 : 0) - (a[0] === target ? 1 : 0));
+    .map(([k, m]) => ({ k, nome: m.nome, flagCode: m.flagCode }));
 
   return (
     <div style={{ minHeight: "100vh", background: COLORS.bg, color: COLORS.ink }}>
@@ -139,45 +137,7 @@ export default async function Home() {
       </div>
 
       <div style={{ maxWidth: 720, margin: "28px auto 0", padding: "0 24px" }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
-            gap: 12,
-            marginBottom: 24,
-          }}
-        >
-          {visibleCurrencies.map(([k, m]) => (
-            <Link
-              key={k}
-              href={`/${k}`}
-              style={{
-                fontFamily: "Inter, system-ui, sans-serif",
-                fontWeight: 700,
-                fontSize: 14,
-                padding: "14px 16px",
-                borderRadius: 16,
-                border: k === target ? `2px solid ${COLORS.red}` : `1.5px solid ${COLORS.cardBorder}`,
-                background: COLORS.card,
-                color: COLORS.ink,
-                textDecoration: "none",
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-                boxShadow: "0 4px 12px rgba(35,0,63,0.06)",
-              }}
-            >
-              <img
-                src={`https://flagcdn.com/24x18/${m.flagCode}.png`}
-                alt=""
-                width="24"
-                height="18"
-                style={{ borderRadius: 3, flexShrink: 0 }}
-              />
-              {m.nome}
-            </Link>
-          ))}
-        </div>
+        <CurrencyGrid items={visibleCurrencies} countryMap={COUNTRY_TO_CURRENCY} colors={COLORS} />
 
         <div
           style={{
