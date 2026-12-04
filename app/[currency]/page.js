@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { getCurrencySlugs, getCurrency } from "@/lib/currencies";
 import CashSumApp from "@/components/CashSumApp";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getCurrencySlugs().map((currency) => ({ currency }));
 }
