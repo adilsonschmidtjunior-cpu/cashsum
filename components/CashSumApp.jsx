@@ -846,7 +846,7 @@ export default function CashSumApp({ slug }) {
             href="/guides"
             style={{ color: COLORS.red, fontWeight: 700, textDecoration: "underline" }}
           >
-            Guides
+            {config.lang === "es" ? "Guías" : config.lang === "pt-BR" ? "Guias" : "Guides"}
           </Link>
           {" · "}
           <Link

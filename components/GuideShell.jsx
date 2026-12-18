@@ -11,9 +11,15 @@ export const C = {
   lilac: "#BCACCE",
 };
 
-export default function GuideShell({ title, kicker, children }) {
+const F = {
+  en: { counter: "Cash counter", guides: "Guides", about: "About", privacy: "Privacy" },
+  es: { counter: "Contador de efectivo", guides: "Guías", about: "Acerca de", privacy: "Privacidad" },
+};
+
+export default function GuideShell({ title, kicker, children, lang = "en" }) {
+  const f = F[lang] || F.en;
   return (
-    <div style={{ minHeight: "100vh", background: C.bg, color: C.ink }}>
+    <div lang={lang} style={{ minHeight: "100vh", background: C.bg, color: C.ink }}>
       <div style={{ background: C.ink, padding: "26px 24px 30px" }}>
         <div style={{ maxWidth: 720, margin: "0 auto" }}>
           {kicker ? (
@@ -31,13 +37,13 @@ export default function GuideShell({ title, kicker, children }) {
         <div style={{ textAlign: "center", fontFamily: "Inter, system-ui, sans-serif", fontSize: 12, color: C.sub, padding: "32px 0 0" }}>
           CashSum © {new Date().getFullYear()}
           <div style={{ marginTop: 8 }}>
-            <Link href="/" style={{ color: C.red, fontWeight: 700, textDecoration: "underline" }}>Cash counter</Link>
+            <Link href="/" style={{ color: C.red, fontWeight: 700, textDecoration: "underline" }}>{f.counter}</Link>
             {" · "}
-            <Link href="/guides" style={{ color: C.red, fontWeight: 700, textDecoration: "underline" }}>Guides</Link>
+            <Link href="/guides" style={{ color: C.red, fontWeight: 700, textDecoration: "underline" }}>{f.guides}</Link>
             {" · "}
-            <Link href="/about" style={{ color: C.red, fontWeight: 700, textDecoration: "underline" }}>About</Link>
+            <Link href="/about" style={{ color: C.red, fontWeight: 700, textDecoration: "underline" }}>{f.about}</Link>
             {" · "}
-            <Link href="/privacy" style={{ color: C.red, fontWeight: 700, textDecoration: "underline" }}>Privacy</Link>
+            <Link href="/privacy" style={{ color: C.red, fontWeight: 700, textDecoration: "underline" }}>{f.privacy}</Link>
           </div>
         </div>
       </div>
