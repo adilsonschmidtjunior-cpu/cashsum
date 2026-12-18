@@ -205,6 +205,10 @@ export default function Home() {
       >
         CashSum © {new Date().getFullYear()}
         <div style={{ marginTop: 8 }}>
+          <Link href="/guides" style={{ color: COLORS.red, fontWeight: 700, textDecoration: "underline" }}>
+            Guides
+          </Link>
+          {" · "}
           <Link href="/about" style={{ color: COLORS.red, fontWeight: 700, textDecoration: "underline" }}>
             About
           </Link>
