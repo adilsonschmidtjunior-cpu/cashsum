@@ -1,4 +1,5 @@
 import { CURRENCIES } from "@/lib/currencies";
+import { GUIDES } from "@/lib/guides";
 
 export const dynamic = "force-static";
 export async function GET() {
@@ -22,7 +23,12 @@ export async function GET() {
       priority: "0.8",
     }));
 
-  const allUrls = [...staticUrls, ...currencyUrls];
+  const guideUrls = [
+    { loc: `${base}/guides`, changefreq: "monthly", priority: "0.6" },
+    ...GUIDES.map((g) => ({ loc: `${base}/guides/${g.slug}`, changefreq: "monthly", priority: "0.6" })),
+  ];
+
+  const allUrls = [...staticUrls, ...currencyUrls, ...guideUrls];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
