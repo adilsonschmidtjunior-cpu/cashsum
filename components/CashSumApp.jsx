@@ -843,6 +843,13 @@ export default function CashSumApp({ slug }) {
         CashSum © {new Date().getFullYear()} · {config.ui.footer}
         <div style={{ marginTop: 8 }}>
           <Link
+            href="/guides"
+            style={{ color: COLORS.red, fontWeight: 700, textDecoration: "underline" }}
+          >
+            Guides
+          </Link>
+          {" · "}
+          <Link
             href={`/about?lang=${config.lang}&from=${slug}`}
             style={{ color: COLORS.red, fontWeight: 700, textDecoration: "underline" }}
           >
